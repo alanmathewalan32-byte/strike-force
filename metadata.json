@@ -1,0 +1,6 @@
+{
+  "name": "Strike Force",
+  "description": "Tactical combat terminal for cyber-warfare loadouts, neural-link calibrations, threat intelligence, and elite combat system authorization.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

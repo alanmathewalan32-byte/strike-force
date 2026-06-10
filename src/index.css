@@ -1,0 +1,74 @@
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Anton", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Custom colors matching the design system guidelines */
+  --color-bg-cyber: #121414;
+  --color-surface-cyber: #1e2020;
+  --color-surface-cyber-high: #282a2b;
+  --color-surface-cyber-lowest: #0c0f0f;
+  --color-primary-cyber: #ffb4aa;
+  --color-primary-container-cyber: #e61919;
+  --color-secondary-cyber: #c8c6c5;
+  --color-outline-cyber: #ae8782;
+  --color-electric-blue: #0070eb;
+}
+
+@layer utilities {
+  .noise-overlay {
+    pointer-events: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuAM6UERB9EjrBu6ww1IRX5vEVxridHFmH-JEjnCLKcgSdDTI7zejpTcFypb_mKFDkK3HUq__HvlZNpaVAZk80KxnPj_4RxDtHo1Bkk7NYJg719EyQ731HDJP55-2jzIbG0Wgizz3f_VInLXjfwZRpn9ve7AWbR_MEbLonkww1D3rM9gP7WiP-IVj56zWwoL_hc7KZq0KvbdFg6Cq-H0jOQZSViL-n-Aa2jOpW8WeTe28jmAKrjQifqVmWi3aepmads6phAYaekczCo);
+    opacity: 0.04;
+    filter: contrast(160%) brightness(95%);
+  }
+
+  .glitch-text {
+    text-shadow: 2px 0 #ffb4aa, -2px 0 #0070eb;
+    animation: glitch 4s infinite linear alternate-reverse;
+  }
+
+  .grid-glow {
+    background-image: radial-gradient(circle 500px at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(255, 180, 170, 0.04), transparent);
+  }
+
+  .scanline {
+    width: 100%;
+    height: 3px;
+    background: rgba(255, 180, 170, 0.07);
+    position: absolute;
+    animation: scanline_anim 12s linear infinite;
+    z-index: 10;
+    pointer-events: none;
+  }
+
+  .asymmetric-clip {
+    clip-path: polygon(0 0, 100% 0, 95% 100%, 0% 100%);
+  }
+
+  .asymmetric-clip-reverse {
+    clip-path: polygon(5% 0, 100% 0, 100% 100%, 0% 100%);
+  }
+}
+
+@keyframes glitch {
+  0% { transform: translate(0); }
+  2% { transform: translate(-2px, 1px); }
+  4% { transform: translate(1px, -1px); }
+  6% { transform: translate(0); }
+  94% { transform: translate(0); }
+  96% { transform: translate(2px, -1px); }
+  98% { transform: translate(-1px, 2px); }
+  100% { transform: translate(0); }
+}
+
+@keyframes scanline_anim {
+  0% { top: 0%; }
+  100% { top: 100%; }
+}
